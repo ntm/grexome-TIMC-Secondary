@@ -433,12 +433,14 @@ if ($debug) {
     $com = "cat $outDir/step7.out ";
 }
 
-# step 8
-$com .= " | perl $RealBin/08_addGTEX.pl --favoriteTissues=".&gtexFavoriteTissues()." --gtex=".&gtexDatafile($RealBin)." ";
-if ($debug) {
-    $com .= "2> $outDir/step8.err > $outDir/step8.out";
-    system($com) && die "E $0: debug mode on, step8 failed, examine step8.err\n";
-    $com = "cat $outDir/step8.out ";
+# step 8 (skip if gtexDatafile not provided)
+if (&gtexDatafile($RealBin)) {
+    $com .= " | perl $RealBin/08_addGTEX.pl --favoriteTissues=".&gtexFavoriteTissues()." --gtex=".&gtexDatafile($RealBin)." ";
+    if ($debug) {
+        $com .= "2> $outDir/step8.err > $outDir/step8.out";
+        system($com) && die "E $0: debug mode on, step8 failed, examine step8.err\n";
+        $com = "cat $outDir/step8.out ";
+    }
 }
 
 # step 9

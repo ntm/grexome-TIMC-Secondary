@@ -137,8 +137,9 @@ sub coveragePath {
 # Some more hard-coded stuff that affects the behavior of the pipeline
 
 
-# Return the GTEX datafile, with path.
-# Probably shouldn't be touched except when we update our GTEX data.
+# Return the GTEX datafile (if any), with path.
+# Return "" if you don't have / don't want to use expression data.
+# For Human we use GTEX data (hence the function name).
 # This sub takes as arg the path to the grexome-TIMC-secondary codebase,
 # because the current GTEX datafile is included in the released codebase
 # but this *config.pm file could have been copied to a different subdir
