@@ -466,7 +466,7 @@ else {
 # STEP 10 - COHORTS, reorder columns
 $com = "perl $RealBin/10_filterAndReorderAll.pl --indir $tmpdir/Cohorts/ --outdir $tmpdir/Cohorts_Reordered/ ";
 $com .= "--reorder ";
-(&gtexDatafile($RealBin)) && ($com .= "--favoriteTissues=".&gtexFavoriteTissues()." ";
+(&gtexDatafile($RealBin)) && ($com .= "--favoriteTissues=".&gtexFavoriteTissues()." ");
 ($debug) && ($com .= "2> $outDir/step10-reorder.err");
 system($com) && die "E $0: step10-reorder failed\n";
 # remove non-reordered results in non-debug mode
