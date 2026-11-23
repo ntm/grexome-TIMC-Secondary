@@ -186,9 +186,11 @@ my %transcript2start;
 # %transcript2gtex: key==$transcript, value==GTEX data to print (starting with \t)
 my %transcript2gtex;
 # also remember CHR and POS (the smallest POS we see in any cohort for a variant
-#  affecting the transcript), replacing X Y M with 1023-1025 for easy sorting
+#  affecting the transcript), replacing X Y M with 1023-1025 for easy sorting if
+# other chroms are numeric. If they are not (eg some species/genomes) we set $chromsNotNum==1
 my %transcript2chr;
 my %transcript2coord;
+my $chromsNotNum = 0;
 
 # COHORT-SPECIFIC DATA: 
 # %transcript2cohort2start: key==$transcript, value==hashref with key==$cohort,
@@ -354,7 +356,7 @@ while (my $inFile = readdir(INDIR)) {
             elsif ($chr eq "Y") { $transcript2chr{$transcript} = "1024" }
             elsif (($chr eq "M") || ($chr eq "MT")) { $transcript2chr{$transcript} = "1025" }
             elsif ($chr =~ /^\d+$/) { $transcript2chr{$transcript} = $chr }
-            else { die "E $0: found unexpected chromosome $chr\n" }
+            else { $chromsNotNum = 1; }
             $transcript2coord{$transcript} = $coord;
 
             my @start = ();
@@ -473,10 +475,16 @@ closedir(INDIR);
 # now print all results
 
 # build the sorted list of transcripts once and for all:
-# sort by chrom, then by coord (of the first variant affecting
+# sort by chrom (if numeric), then by coord (of the first variant affecting
 # the transcript), then by transcript name...
-my @transcripts = sort {($transcript2chr{$a} <=> $transcript2chr{$b}) || ($transcript2coord{$a} <=> $transcript2coord{$b}) || ($a cmp $b)} keys(%transcript2chr);
-
+my @transcripts;
+if ($chromsNotNum) {
+    # contigs are not chrom numbers, just sort alphabetically
+    @transcripts = sort(keys(%transcript2chr));
+}
+else {
+    @transcripts = sort {($transcript2chr{$a} <=> $transcript2chr{$b}) || ($transcript2coord{$a} <=> $transcript2coord{$b}) || ($a cmp $b)} keys(%transcript2chr);
+}
 
 # for HV counts and lists we want samples with at least one variant (some
 # keys got created at zero and stayed there, delete them);
