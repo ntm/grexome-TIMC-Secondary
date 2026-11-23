@@ -356,7 +356,10 @@ while (my $inFile = readdir(INDIR)) {
             elsif ($chr eq "Y") { $transcript2chr{$transcript} = "1024" }
             elsif (($chr eq "M") || ($chr eq "MT")) { $transcript2chr{$transcript} = "1025" }
             elsif ($chr =~ /^\d+$/) { $transcript2chr{$transcript} = $chr }
-            else { $chromsNotNum = 1; }
+            else {
+                $chromsNotNum = 1;
+                $transcript2chr{$transcript} = $chr;
+            }
             $transcript2coord{$transcript} = $coord;
 
             my @start = ();
