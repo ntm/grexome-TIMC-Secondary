@@ -335,6 +335,9 @@ sub vepCommand {
     # right-align indels before consequence calculation, see:
     # https://www.ensembl.org/info/docs/tools/vep/script/vep_other.html#shifting
     $vepCommand .= " --shift_3prime 1";
+    # produce HGVS representations of the variants but don't URI escape HGVS strings
+    $vepCommand .= " --no_escape";
+    $vepCommand .= " --fasta $genome --hgvs";
     # commenting out "--domains", it's a bit massive and in non-deterministic order
     # and we don't currently look at it
     # also removing --pubmed, don't think anyone looks at that either
@@ -353,9 +356,6 @@ sub vepCommand {
         # (see https://github.com/Ensembl/ensembl-vep/issues/1574#issuecomment-2298281150 )
         $vepCommand .= " --af_gnomade --af_gnomadg";
         $vepCommand .= " --check_existing";
-        # Don't URI escape HGVS strings
-        $vepCommand .= " --no_escape";
-        $vepCommand .= " --fasta $genome --hgvs";
 
         # plugins: all are human-only
         # full --plugin string with all VEP plugins we want to use and
