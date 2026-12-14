@@ -686,7 +686,8 @@ sub processBatch {
                 my @adrs = ();
                 # STRELKA has ADF and ADR
                 if ((defined $format{"ADF"}) && (defined $thisData[$format{"ADF"}]) &&
-                    (defined $format{"ADR"}) && (defined $thisData[$format{"ADR"}])) {
+                    (defined $format{"ADR"}) && (defined $thisData[$format{"ADR"}]) &&
+                    ($thisData[$format{"ADF"}] ne '.') && ($thisData[$format{"ADR"}] ne '.')) {
                     (($thisData[$format{"ADF"}] =~ /^[\d,]+$/) && ($thisData[$format{"ADR"}] =~ /^[\d,]+$/)) ||
                         die "E $0: we have ADF and ADR but data is BAD in @thisData - line is $line\n";
                     @adfs = split(/,/, $thisData[$format{"ADF"}]);
